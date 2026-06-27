@@ -1,0 +1,14 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "saveFileNameA": "Cash Receipt A",
+  "saveFileNameB": "Cash Receipt B",
+  "onboardingButtonText": "Get Started",
+  "savedFilesPageTitle": "My Saved Receipts",
+  "settingsPageTitle": "App Settings",
+  "saveFileDialogTitle": "Save File",
+  "editCellMobile": "B3",
+  "editCellTablet": "B3",
+  "editValue": "$25.00",
+  "maxTabsMobile": 2,
+  "maxTabsTablet": 2
+}

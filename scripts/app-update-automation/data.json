@@ -1,0 +1,116 @@
+{
+  "_comment": "App Update Automation — Central Configuration. Edit this file, then run: bash scripts/app-update-automation/update-app.sh",
+
+  "app": {
+    "name": "Account Balance",
+    "kebabName": "account-balance",
+    "packageName": "com.tickervalue.AccountBalance",
+    "description": "Account Balance - Keep track of your personal and business transactions, deposits, withdrawals, and account balances.",
+    "type": "account-balance",
+    "version": "24.0.0",
+    "marketingVersion": "24.0",
+    "buildNumber": "1"
+  },
+
+  "theme": {
+    "primaryColor": "#4f46e5",
+    "primaryColorRgb": "79, 70, 229",
+    "primaryColorShade": "#4338ca",
+    "primaryColorTint": "#6366f1",
+    "primaryContrast": "#ffffff",
+    "primaryContrastRgb": "255, 255, 255",
+    "secondaryColor": "#f5f3ff",
+    "secondaryColorRgb": "245, 243, 255",
+    "secondaryContrast": "#4338ca",
+    "secondaryContrastRgb": "67, 56, 202",
+    "secondaryShade": "#e0e7ff",
+    "secondaryTint": "#ffffff",
+    "backgroundColor": "#f4f5f8"
+  },
+
+  "onboarding": {
+    "welcomeTitle": "Welcome to Account Balance",
+    "welcomeSubtitle": "Keep track of your personal and business transactions, deposits, withdrawals, and account balances.",
+    "features": [
+      "Track personal and business deposits, withdrawals, and transactions",
+      "Reconcile accounts and maintain a running account balance",
+      "Works 100% offline, no internet needed"
+    ],
+    "ctaButtonText": "Start Tracking"
+  },
+
+  "pages": {
+    "dashboardHeaderTitle": "Account Balance",
+    "filesPageHeaderTitle": "My Saved Accounts",
+    "settingsPageAppName": "Account Balance",
+    "settingsPageMarketingVersion": "24.0",
+    "settingsPageBuildNumber": "1",
+    "settingsCurrencyDescription": "Change the display currency for your account balances.",
+    "settingsResetDescription": "Wipe all local account balances, custom signatures, and configuration settings completely."
+  },
+
+  "tabs": {
+    "home": "Home",
+    "files": "Files",
+    "settings": "Settings"
+  },
+
+  "templates": {
+    "appType": "account-balance",
+    "hashtags": ["account", "balance", "finance"],
+    "mobile": {
+      "name": "Account Balance (Mobile)",
+      "description": "A multi-account ledger optimized for mobile screens to track and reconcile balances.",
+      "mscJsonPath": "scripts/app-update-automation/templates/mob.json"
+    },
+    "tablet": {
+      "name": "Account Balance (Tablet)",
+      "description": "A comprehensive account balance tracker optimized for tablet and desktop layouts with multiple sheets.",
+      "mscJsonPath": "scripts/app-update-automation/templates/tab.json"
+    },
+    "desktop": {
+      "name": "Account Balance (Desktop)",
+      "description": "A comprehensive account balance tracker optimized for desktop layouts.",
+      "mscJsonPath": ""
+    },
+    "footerTabNames": {
+      "mobile": ["ACCOUNT 1", "ACCOUNT 2", "ACCOUNT 3", "ACCOUNT 4"],
+      "tablet": ["Sample", "Account Balance", "Help"]
+    }
+  },
+
+  "pdf": {
+    "footerLabel": "Account Balance",
+    "defaultFilename": "account_balance",
+    "defaultAllSheetsFilename": "all_accounts",
+    "shareSubject": "Here is your Account Balance",
+    "shareText": "Account Balance PDF generated successfully",
+    "csvShareText": "Account Balance data exported as CSV",
+    "singleSheetName": "Account Balance"
+  },
+
+  "menu": {
+    "printWindowTitle": "Print Account Balance",
+    "emailSubject": "Here is your Account Balance",
+    "saveToastMessage": "Account Balance data saved successfully!",
+    "fallbackFileName": "Account Balance"
+  },
+
+  "ios": {
+    "displayName": "Account Balance",
+    "cameraUsageDescription": "Account Balance needs access to your camera to capture receipt images or transaction documents.",
+    "photoLibraryUsageDescription": "Account Balance needs access to your photo library to upload receipt images or transaction documents.",
+    "microphoneUsageDescription": "Account Balance needs microphone access when using the camera."
+  },
+
+  "pwa": {
+    "shortName": "Account Balance",
+    "fullName": "Account Balance",
+    "themeColor": "#4f46e5",
+    "backgroundColor": "#4f46e5"
+  },
+
+  "icon": {
+    "sourceIconPath": "scripts/app-update-automation/templates/account balance/Images.xcassets/AppIcon.appiconset/Income Tracker_180.png"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "isPremium": false,
+  "price": {
+    "USD": 0
+  },
+  "name": "Account Balance (Tablet)",
+  "type": "account-balance",
+  "device": "tablet",
+  "description": "A comprehensive account balance tracker optimized for tablet and desktop layouts with multiple sheets.",
+  "id": 100002,
+  "image": "",
+  "hashtags": [
+    "account",
+    "balance",
+    "finance",
+    "tablet"
+  ]
+}

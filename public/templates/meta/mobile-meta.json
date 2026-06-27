@@ -1,0 +1,18 @@
+{
+  "isPremium": false,
+  "price": {
+    "USD": 0
+  },
+  "name": "Account Balance (Mobile)",
+  "type": "account-balance",
+  "device": "mobile",
+  "description": "A multi-account ledger optimized for mobile screens to track and reconcile balances.",
+  "id": 100001,
+  "image": "",
+  "hashtags": [
+    "account",
+    "balance",
+    "finance",
+    "mobile"
+  ]
+}
