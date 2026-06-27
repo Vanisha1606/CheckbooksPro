@@ -84,3 +84,4 @@ The script updates **19+ files/directories** across the application:
 > For more details on the inner workings of the update engine, refer to the automation README:
 > 👉 **[app-update-automation/README.md](AspiringApp-no-logo/scripts/app-update-automation/README.md)**
 # Automation-base-app
+# Automation-base-app
