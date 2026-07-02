@@ -26,6 +26,7 @@ const SocialCalc = new Proxy({}, {
 });
 
 import { enhancedShowPrompt } from "./prompts.js";
+import { isFormulaCell } from "./date-utils.js";
 
 export function setupMouseListener() {
   if (!SocialCalc || !SocialCalc.ProcessEditorMouseDown) {
@@ -50,6 +51,25 @@ export function setupMouseListener() {
 
   const originalMouseDown = SocialCalc.ProcessEditorMouseDown;
   const originalDblClick = SocialCalc.ProcessEditorDblClick;
+  const originalIsCellEditable = SocialCalc.Callbacks?.IsCellEditable;
+
+  SocialCalc.Callbacks.IsCellEditable = function (editor) {
+    const sheetobj = editor?.context?.sheetobj;
+    const coord = editor?.ecell?.coord;
+    if (sheetobj && coord && isFormulaCell(sheetobj.cells[coord])) {
+      return false;
+    }
+
+    if (originalIsCellEditable) {
+      return originalIsCellEditable(editor);
+    }
+
+    if (!SocialCalc.EditableCells.allow) {
+      return true;
+    }
+    const cellname = editor.workingvalues.currentsheet + "!" + coord;
+    return !!SocialCalc.EditableCells.cells[cellname];
+  };
 
   // Helper to open our custom modal safely
   const triggerCustomModal = (editor) => {
@@ -238,6 +258,9 @@ export function setupMouseListener() {
     // Restore originals
     SocialCalc.ProcessEditorMouseDown = originalMouseDown;
     SocialCalc.ProcessEditorDblClick = originalDblClick;
+    if (originalIsCellEditable) {
+      SocialCalc.Callbacks.IsCellEditable = originalIsCellEditable;
+    }
 
     // Restore Keyboard Handlers
     SocialCalc.ProcessKeyDown = originalKeyDown;

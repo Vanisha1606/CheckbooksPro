@@ -1,4 +1,5 @@
 // Spreadsheet initialization functions
+import { recalculateWorkbook } from "./sheets.js";
 const SocialCalc = new Proxy({}, {
   get: (target, prop) => {
     const sc = typeof window !== "undefined" && window.SocialCalc 
@@ -53,6 +54,7 @@ export function initializeApp(data) {
   }
 
   spreadsheet.InitializeSpreadsheetControl(tableeditor, 0, 0, 0);
+  tableeditor.setAttribute("lang", "en-US");
   spreadsheet.ExecuteCommand("redisplay", "");
 
   // Determine which workbook control id exists (string passed to constructor)
@@ -75,6 +77,14 @@ export function initializeApp(data) {
   workbookcontrol.InitializeWorkBookControl();
   // alert("app: "+JSON.stringify(data));
   SocialCalc.WorkBookControlLoad(data);
+
+  // WorkBookControlLoad activates the sheet after 200ms — wait for that first.
+  setTimeout(() => {
+    recalculateWorkbook();
+  }, 350);
+  setTimeout(() => {
+    recalculateWorkbook();
+  }, 1200);
 
   // Calculate proper height for the spreadsheet
   let ele = document.getElementById("te_griddiv");

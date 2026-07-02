@@ -14,7 +14,7 @@ const FilesPage: React.FC = () => {
         <IonPage>
             <IonHeader className="ion-no-border">
                 <IonToolbar style={{ paddingTop: `max(env(safe-area-inset-top, 0px), 24px)`, minHeight: '56px' }}>
-                    <IonTitle style={{ fontWeight: 600 }}>My Saved Accounts</IonTitle>
+                    <IonTitle style={{ fontWeight: 600 }}>My Saved Checkbooks</IonTitle>
                 </IonToolbar>
             </IonHeader>
             <IonContent fullscreen className="ion-padding" style={{ "--background": "#f8fafc" }}>

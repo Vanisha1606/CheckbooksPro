@@ -101,7 +101,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
             <header className="dashboard-header">
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', marginLeft: '4px' }}>
-                        <h1 style={{ fontSize: '18px', fontWeight: 600, margin: 0 }}>Account Balance</h1>
+                        <h1 style={{ fontSize: '18px', fontWeight: 600, margin: 0 }}>Checkbooks Pro</h1>
                     </div>
                 </div>
 

@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "install-playwright": "npx playwright install chromium",
-    "capture": "node capture-screenshots.js"
+    "capture": "node capture-screenshots.js",
+    "capture:store": "node capture-screenshots.js --store"
   },
   "dependencies": {
     "playwright": "^1.44.0"

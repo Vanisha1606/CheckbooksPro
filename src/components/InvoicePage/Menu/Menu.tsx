@@ -17,14 +17,14 @@ import {
   key,
 } from "ionicons/icons";
 // import { APP_NAME, DATA } from "../../templates.js";
-const APP_NAME = "Account Balance";
+const APP_NAME = "Checkbooks Pro";
 
 import { useInvoice } from "../../../contexts/InvoiceContext";
 import { exportHTMLAsPDF } from "../../../services/exportAsPdf.js";
 import { exportAllSheetsAsPDF } from "../../../services/exportAllSheetsAsPdf";
 import { exportCSV, parseSocialCalcCSV } from "../../../services/exportAsCsv";
 import { Share } from "@capacitor/share";
-import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
+import { Filesystem, Directory } from "@capacitor/filesystem";
 import MenuDialogs from "./MenuDialogs.js";
 
 const Menu: React.FC<{
@@ -101,7 +101,7 @@ const Menu: React.FC<{
 
         await Printer.print({
           content: htmlContent,
-          name: selectedFile || "Account Balance",
+          name: selectedFile || "Checkbooks Pro",
           orientation: "portrait",
         });
 
@@ -116,7 +116,7 @@ const Menu: React.FC<{
     } else {
       // Use web-based print for iOS (even in hybrid mode) and desktop
       const content = AppGeneral.getCurrentHTMLContent();
-      const printWindow = window.open("", "Print Account Balance");
+      const printWindow = window.open("", "Print Checkbooks Pro");
       if (printWindow) {
         printWindow.document.write(content);
         printWindow.document.close(); // Finish loading
@@ -149,7 +149,7 @@ const Menu: React.FC<{
         return;
       }
 
-      const pdfFilename = filename || selectedFile || "Account Balance";
+      const pdfFilename = filename || selectedFile || "Checkbooks Pro";
 
       // Check if we're on a mobile device
       if (isPlatform("hybrid") || isPlatform("mobile")) {
@@ -185,7 +185,7 @@ const Menu: React.FC<{
                 // Share the file
                 await Share.share({
                   title: `${pdfFilename}.pdf`,
-                  text: "Account Balance PDF generated successfully",
+                  text: "Checkbooks Pro PDF generated successfully",
                   url: tempFile.uri,
                   dialogTitle: "Share PDF",
                 });
@@ -264,7 +264,7 @@ const Menu: React.FC<{
         return;
       }
 
-      const csvFilename = filename || selectedFile || "Account Balance";
+      const csvFilename = filename || selectedFile || "Checkbooks Pro";
 
       // Parse and clean the CSV content
       const cleanedCSV = parseSocialCalcCSV(csvContent);
@@ -296,7 +296,7 @@ const Menu: React.FC<{
                 // Share the file
                 await Share.share({
                   title: `${csvFilename}.csv`,
-                  text: "Account Balance data exported as CSV",
+                  text: "Checkbooks Pro data exported as CSV",
                   url: tempFile.uri,
                   dialogTitle: "Share CSV",
                 });
@@ -596,119 +596,89 @@ const Menu: React.FC<{
   };
 
   const sendEmail = async () => {
-    if (isPlatform("hybrid")) {
-      try {
-        const content = AppGeneral.getCurrentHTMLContent();
-        const invoiceIdentifier = invoiceId || selectedFile || "Account Balance";
-
-        // For iOS, try using Share API with PDF as it's more reliable
-        if (isPlatform("ios")) {
-          try {
-            // Generate PDF for sharing via email on iOS
-            setToastMessage("Preparing account balance for email...");
-            setShowToast1(true);
-
-            const htmlContent = AppGeneral.getCurrentHTMLContent();
-            const pdfBlob = await exportHTMLAsPDF(htmlContent, {
-              filename: invoiceIdentifier,
-              format: "a4",
-              orientation: "portrait",
-              margin: 10,
-              quality: 2,
-              returnBlob: true,
-            });
-
-            if (pdfBlob) {
-              // Convert blob to base64
-              const reader = new FileReader();
-              reader.onloadend = async () => {
-                const base64Data = reader.result as string;
-                const base64 = base64Data.split(",")[1];
-
-                try {
-                  // Save to Cache directory (works on both iOS and Android)
-                  const tempFile = await Filesystem.writeFile({
-                    path: `${invoiceIdentifier}.pdf`,
-                    data: base64,
-                    directory: Directory.Cache,
-                  });
-
-                  // Share the file - iOS will show email option in share sheet
-                  await Share.share({
-                    title: `${invoiceIdentifier}.pdf`,
-                    text: `Please find the attached account balance with ID: ${invoiceIdentifier}`,
-                    url: tempFile.uri,
-                    dialogTitle: "Share Account Balance via Email",
-                  });
-
-                  // Clean up after sharing
-                  setTimeout(async () => {
-                    try {
-                      await Filesystem.deleteFile({
-                        path: `${invoiceIdentifier}.pdf`,
-                        directory: Directory.Cache,
-                      });
-                    } catch (e) {
-                      // Ignore cleanup errors
-                    }
-                  }, 60000);
-                } catch (shareError) {
-                  console.error("Error sharing PDF:", shareError);
-                  setToastMessage("Failed to share account balance. Please try again.");
-                  setShowToast1(true);
-                }
-              };
-              reader.readAsDataURL(pdfBlob as Blob);
-            }
-          } catch (pdfError) {
-            console.error("Error generating PDF for iOS:", pdfError);
-            setToastMessage("Failed to prepare cash receipt for email.");
-            setShowToast1(true);
-          }
-        } else {
-          // Android: Use EmailComposer with HTML attachment
-          const filename = `${invoiceIdentifier}.html`;
-
-          // Use Cache directory for cross-platform compatibility
-          const tempFile = await Filesystem.writeFile({
-            path: filename,
-            data: content,
-            directory: Directory.Cache,
-            encoding: Encoding.UTF8,
-          });
-
-          // For Android, convert file URI to absolute path
-          const filePath = tempFile.uri.replace('file://', '');
-
-          await EmailComposer.open({
-            to: [],
-            cc: [],
-            bcc: [],
-            body: `Please find the attached account balance with ID: ${invoiceIdentifier}`,
-            attachments: [{ type: "absolute", path: filePath, name: filename }],
-            subject: "Here is your Cash Receipt",
-            isHtml: true,
-          });
-
-          // Clean up the temp file after a delay
-          setTimeout(async () => {
-            try {
-              await Filesystem.deleteFile({
-                path: filename,
-                directory: Directory.Cache,
-              });
-            } catch (e) {
-              // Ignore cleanup errors
-            }
-          }, 60000);
-        }
-      } catch (error) {
-        console.error("Error sending email:", error);
-        setToastMessage("Failed to open email. Please try again.");
-        setShowToast1(true);
-      }
-    } else {
+    if (!isPlatform("hybrid")) {
       alert("This Functionality works on Android/iOS devices");
+      return;
+    }
+
+    const invoiceIdentifier = invoiceId || selectedFile || "Checkbooks Pro";
+    const pdfFilename = `${invoiceIdentifier}.pdf`;
+
+    try {
+      setToastMessage("Preparing checkbooks pro for email...");
+      setShowToast1(true);
+
+      const accountCheck = await EmailComposer.hasAccount();
+      if (!accountCheck.hasAccount) {
+        setToastMessage("No email account configured on this device. Add Mail in Settings.");
+        setShowToast1(true);
+        return;
+      }
+
+      const htmlContent = AppGeneral.getCurrentHTMLContent();
+      const pdfBlob = await exportHTMLAsPDF(htmlContent, {
+        filename: invoiceIdentifier,
+        format: "a4",
+        orientation: "portrait",
+        margin: 10,
+        quality: 2,
+        returnBlob: true,
+      });
+
+      if (!pdfBlob) {
+        setToastMessage("Failed to prepare checkbooks pro for email.");
+        setShowToast1(true);
+        return;
+      }
+
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = reader.result as string;
+          resolve(result.split(",")[1]);
+        };
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(pdfBlob as Blob);
+      });
+
+      const tempFile = await Filesystem.writeFile({
+        path: pdfFilename,
+        data: base64,
+        directory: Directory.Cache,
+      });
+
+      const filePath = tempFile.uri.replace(/^file:\/\//, "");
+
+      await EmailComposer.open({
+        to: [],
+        cc: [],
+        bcc: [],
+        subject: `Checkbooks Pro - ${invoiceIdentifier}`,
+        body: `Please find the attached checkbooks pro with ID: ${invoiceIdentifier}`,
+        attachments: [
+          {
+            type: "absolute",
+            path: filePath,
+            name: pdfFilename,
+          },
+        ],
+        isHtml: false,
+      });
+
+      setTimeout(async () => {
+        try {
+          await Filesystem.deleteFile({
+            path: pdfFilename,
+            directory: Directory.Cache,
+          });
+        } catch {
+          // Ignore cleanup errors
+        }
+      }, 60000);
+    } catch (error) {
+      console.error("Error sending email:", error);
+      setToastMessage("Failed to open email. Please try again.");
+      setShowToast1(true);
     }
   };
 

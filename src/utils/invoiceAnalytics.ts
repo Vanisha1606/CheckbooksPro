@@ -121,7 +121,7 @@ export const parseInvoiceData = (files: any[]): InvoiceAnalytics => {
                 // Use createdAt, modifiedAt, or created for date
                 const dateStr = file.createdAt || file.modifiedAt || file.created || new Date().toISOString();
                 const date = new Date(dateStr);
-                const monthKey = date.toLocaleString('default', { month: 'short' });
+                const monthKey = date.toLocaleString('en-US', { month: 'short' });
 
                 analytics.revenueByMonth[monthKey] = (analytics.revenueByMonth[monthKey] || 0) + totalAmount;
 

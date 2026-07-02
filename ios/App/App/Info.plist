@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Account Balance</string>
+	<string>Checkbooks Pro</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -49,10 +49,10 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Account Balance needs access to your camera to capture receipt images or transaction documents.</string>
+	<string>Checkbooks Pro needs access to your camera to capture check images or transaction documents.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Account Balance needs access to your photo library to upload receipt images or transaction documents.</string>
+	<string>Checkbooks Pro needs access to your photo library to upload check images or transaction documents.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Account Balance needs microphone access when using the camera.</string>
+	<string>Checkbooks Pro needs microphone access when using the camera.</string>
 </dict>
 </plist>

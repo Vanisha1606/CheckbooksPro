@@ -1,4 +1,7 @@
 // Cell and sheet formatting functions
+import { buildCellSetCommand } from "./date-utils.js";
+import { recalculateCheckbookAfterEdit } from "./sheets.js";
+
 const SocialCalc = new Proxy({}, {
   get: (target, prop) => {
     const sc = typeof window !== "undefined" && window.SocialCalc 
@@ -103,18 +106,12 @@ export function updateCellValueAndFormat(coord, val, formatting) {
 
   // 1. Handle Value
   if (val !== null && val !== undefined) {
-    var numVal = parseFloat(val);
-    if (!isNaN(numVal) && isFinite(val) && val.toString().trim() === numVal.toString()) {
-      cmds.push("set " + coord + " value n " + numVal);
-    } else {
-      // Use SocialCalc's native encoding if available, otherwise manual escape
-      var strVal;
-      if (SocialCalc.encodeForSave) {
-        strVal = SocialCalc.encodeForSave(val.toString());
-      } else {
-        strVal = val.toString().replace(/\\/g, "\\b").replace(/:/g, "\\c").replace(/\n/g, "\\n");
-      }
-      cmds.push("set " + coord + " text t " + strVal);
+    const sheetobj = editor.context.sheetobj;
+    const valueCmd = buildCellSetCommand(coord, val, sheetobj);
+    if (valueCmd) {
+      cmds.push(valueCmd);
+      cmds.push("recalc");
+      cmds.push("redisplay");
     }
   }
 
@@ -135,11 +132,14 @@ export function updateCellValueAndFormat(coord, val, formatting) {
 
   // Execute all as one transaction
   var cmdstr = cmds.join("\n");
+  const sheetId = control.currentSheetButton
+    ? control.currentSheetButton.id
+    : "sheet1";
 
   if (control.ExecuteWorkBookControlCommand) {
     var commandObj = {
       cmdtype: "scmd",
-      id: control.currentSheetButton ? control.currentSheetButton.id : "sheet1",
+      id: sheetId,
       cmdstr: cmdstr,
       saveundo: true
     };
@@ -147,6 +147,10 @@ export function updateCellValueAndFormat(coord, val, formatting) {
   } else {
     editor.EditorScheduleSheetCommands(cmdstr, true, false);
   }
+
+  const runBalanceRefresh = () => recalculateCheckbookAfterEdit(control, coord);
+  setTimeout(runBalanceRefresh, 200);
+  setTimeout(runBalanceRefresh, 500);
 }
 
 export function resetCellFormatting(coord) {

@@ -2,51 +2,51 @@
   "_comment": "App Update Automation — Central Configuration. Edit this file, then run: bash scripts/app-update-automation/update-app.sh",
 
   "app": {
-    "name": "Account Balance",
-    "kebabName": "account-balance",
-    "packageName": "com.tickervalue.AccountBalance",
-    "description": "Account Balance - Keep track of your personal and business transactions, deposits, withdrawals, and account balances.",
-    "type": "account-balance",
-    "version": "24.0.0",
-    "marketingVersion": "24.0",
+    "name": "Checkbooks Pro",
+    "kebabName": "checkbooks-pro",
+    "packageName": "com.aspiring.EasyCheckbooks",
+    "description": "Checkbooks Pro - Maintain checkbook registers, track credits and debits, plan budgets, and manage personal or business finances.",
+    "type": "checkbooks-pro",
+    "version": "2.0.0",
+    "marketingVersion": "2.0",
     "buildNumber": "1"
   },
 
   "theme": {
-    "primaryColor": "#4f46e5",
-    "primaryColorRgb": "79, 70, 229",
-    "primaryColorShade": "#4338ca",
-    "primaryColorTint": "#6366f1",
+    "primaryColor": "#16a34a",
+    "primaryColorRgb": "22, 163, 74",
+    "primaryColorShade": "#15803d",
+    "primaryColorTint": "#22c55e",
     "primaryContrast": "#ffffff",
     "primaryContrastRgb": "255, 255, 255",
-    "secondaryColor": "#f5f3ff",
-    "secondaryColorRgb": "245, 243, 255",
-    "secondaryContrast": "#4338ca",
-    "secondaryContrastRgb": "67, 56, 202",
-    "secondaryShade": "#e0e7ff",
+    "secondaryColor": "#f0fdf4",
+    "secondaryColorRgb": "240, 253, 244",
+    "secondaryContrast": "#166534",
+    "secondaryContrastRgb": "22, 101, 52",
+    "secondaryShade": "#dcfce7",
     "secondaryTint": "#ffffff",
     "backgroundColor": "#f4f5f8"
   },
 
   "onboarding": {
-    "welcomeTitle": "Welcome to Account Balance",
-    "welcomeSubtitle": "Keep track of your personal and business transactions, deposits, withdrawals, and account balances.",
+    "welcomeTitle": "Welcome to Checkbooks Pro",
+    "welcomeSubtitle": "Maintain checkbook registers, track transactions, and plan budgets for personal or business use.",
     "features": [
-      "Track personal and business deposits, withdrawals, and transactions",
-      "Reconcile accounts and maintain a running account balance",
+      "Multiple check registers with automatic balance calculations",
+      "Summary, calendar, contacts, and budget planning sheets",
       "Works 100% offline, no internet needed"
     ],
-    "ctaButtonText": "Start Tracking"
+    "ctaButtonText": "Get Started"
   },
 
   "pages": {
-    "dashboardHeaderTitle": "Account Balance",
-    "filesPageHeaderTitle": "My Saved Accounts",
-    "settingsPageAppName": "Account Balance",
-    "settingsPageMarketingVersion": "24.0",
+    "dashboardHeaderTitle": "Checkbooks Pro",
+    "filesPageHeaderTitle": "My Saved Checkbooks",
+    "settingsPageAppName": "Checkbooks Pro",
+    "settingsPageMarketingVersion": "2.0",
     "settingsPageBuildNumber": "1",
-    "settingsCurrencyDescription": "Change the display currency for your account balances.",
-    "settingsResetDescription": "Wipe all local account balances, custom signatures, and configuration settings completely."
+    "settingsCurrencyDescription": "Change the display currency for your checkbook registers.",
+    "settingsResetDescription": "Wipe all local checkbooks, custom signatures, and configuration settings completely."
   },
 
   "tabs": {
@@ -56,61 +56,61 @@
   },
 
   "templates": {
-    "appType": "account-balance",
-    "hashtags": ["account", "balance", "finance"],
+    "appType": "checkbooks-pro",
+    "hashtags": ["checkbook", "register", "finance", "budget"],
     "mobile": {
-      "name": "Account Balance (Mobile)",
-      "description": "A multi-account ledger optimized for mobile screens to track and reconcile balances.",
+      "name": "Checkbooks Pro (Mobile)",
+      "description": "Checkbook registers optimized for mobile screens with credits, debits, contacts, and budget sheets.",
       "mscJsonPath": "scripts/app-update-automation/templates/mob.json"
     },
     "tablet": {
-      "name": "Account Balance (Tablet)",
-      "description": "A comprehensive account balance tracker optimized for tablet and desktop layouts with multiple sheets.",
+      "name": "Checkbooks Pro (Tablet)",
+      "description": "Comprehensive checkbook register templates with summary, registers, calendar, and budget planning for tablet layouts.",
       "mscJsonPath": "scripts/app-update-automation/templates/tab.json"
     },
     "desktop": {
-      "name": "Account Balance (Desktop)",
-      "description": "A comprehensive account balance tracker optimized for desktop layouts.",
+      "name": "Checkbooks Pro (Desktop)",
+      "description": "Checkbook register templates optimized for desktop layouts.",
       "mscJsonPath": ""
     },
     "footerTabNames": {
-      "mobile": ["ACCOUNT 1", "ACCOUNT 2", "ACCOUNT 3", "ACCOUNT 4"],
-      "tablet": ["Sample", "Account Balance", "Help"]
+      "mobile": ["Check 1", "Check 2", "Check 3", "Check 4", "Check 5", "Check 6", "Check 7", "Check 8", "Contacts", "Budget"],
+      "tablet": ["Introduction", "Summary", "Register 1", "Register 2", "Register 3", "Register 4", "Register 5", "Register 6", "Register 7", "Sample Checkbook", "Calendar", "Meeting Agenda", "Contacts List", "Activity Budget"]
     }
   },
 
   "pdf": {
-    "footerLabel": "Account Balance",
-    "defaultFilename": "account_balance",
-    "defaultAllSheetsFilename": "all_accounts",
-    "shareSubject": "Here is your Account Balance",
-    "shareText": "Account Balance PDF generated successfully",
-    "csvShareText": "Account Balance data exported as CSV",
-    "singleSheetName": "Account Balance"
+    "footerLabel": "Checkbooks Pro",
+    "defaultFilename": "checkbook",
+    "defaultAllSheetsFilename": "all_checkbooks",
+    "shareSubject": "Here is your Checkbooks Pro register",
+    "shareText": "Checkbooks Pro PDF generated successfully",
+    "csvShareText": "Checkbooks Pro data exported as CSV",
+    "singleSheetName": "Checkbooks Pro"
   },
 
   "menu": {
-    "printWindowTitle": "Print Account Balance",
-    "emailSubject": "Here is your Account Balance",
-    "saveToastMessage": "Account Balance data saved successfully!",
-    "fallbackFileName": "Account Balance"
+    "printWindowTitle": "Print Checkbooks Pro",
+    "emailSubject": "Here is your Checkbooks Pro register",
+    "saveToastMessage": "Checkbooks Pro data saved successfully!",
+    "fallbackFileName": "Checkbooks Pro"
   },
 
   "ios": {
-    "displayName": "Account Balance",
-    "cameraUsageDescription": "Account Balance needs access to your camera to capture receipt images or transaction documents.",
-    "photoLibraryUsageDescription": "Account Balance needs access to your photo library to upload receipt images or transaction documents.",
-    "microphoneUsageDescription": "Account Balance needs microphone access when using the camera."
+    "displayName": "Checkbooks Pro",
+    "cameraUsageDescription": "Checkbooks Pro needs access to your camera to capture check images or transaction documents.",
+    "photoLibraryUsageDescription": "Checkbooks Pro needs access to your photo library to upload check images or transaction documents.",
+    "microphoneUsageDescription": "Checkbooks Pro needs microphone access when using the camera."
   },
 
   "pwa": {
-    "shortName": "Account Balance",
-    "fullName": "Account Balance",
-    "themeColor": "#4f46e5",
-    "backgroundColor": "#4f46e5"
+    "shortName": "Checkbooks Pro",
+    "fullName": "Checkbooks Pro",
+    "themeColor": "#16a34a",
+    "backgroundColor": "#16a34a"
   },
 
   "icon": {
-    "sourceIconPath": "scripts/app-update-automation/templates/account balance/Images.xcassets/AppIcon.appiconset/Income Tracker_180.png"
+    "sourceIconPath": "scripts/app-update-automation/templates/CheckbooksPro/www/img/bi.png"
   }
 }

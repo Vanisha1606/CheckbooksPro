@@ -210,7 +210,7 @@ const Files: React.FC<{
     if (isNaN(parsedDate.getTime())) {
       return "Invalid date";
     }
-    return parsedDate.toLocaleString(undefined, {
+    return parsedDate.toLocaleString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -580,7 +580,7 @@ const Files: React.FC<{
       customer: customerName,
       phone: customerPhone,
       email: customerEmail,
-      amount: (amount !== null && amount !== undefined) ? new Intl.NumberFormat(undefined, { style: 'currency', currency: currency }).format(amount) : '-',
+      amount: (amount !== null && amount !== undefined) ? new Intl.NumberFormat("en-US", { style: 'currency', currency: currency }).format(amount) : '-',
       status,
       date,
       itemsCount

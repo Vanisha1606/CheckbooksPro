@@ -46,7 +46,7 @@ const addHeaderAndFooter = (
   pdf.text(dateTimeString, 10, 8);
 
   // Add "Rent Receipt" at bottom left
-  pdf.text("Account Balance", 10, pageHeight - 5);
+  pdf.text("Checkbooks Pro", 10, pageHeight - 5);
 
   // Add page number at bottom right
   const pageText = `Page ${pageNumber} of ${totalPages}`;
@@ -62,7 +62,7 @@ export const exportAllSheetsAsPDF = async (
   options: ExportAllSheetsOptions = {}
 ): Promise<void | Blob> => {
   const {
-    filename = "all_accounts",
+    filename = "all_checkbooks",
     format = "a4",
     orientation = "portrait",
     margin = 10,
@@ -242,7 +242,7 @@ export const exportSingleSheetAsPDF = async (
   const sheetData: SheetData[] = [
     {
       id: "sheet1",
-      name: "Account Balance",
+      name: "Checkbooks Pro",
       htmlContent: htmlContent,
     },
   ];

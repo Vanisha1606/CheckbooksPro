@@ -65,7 +65,7 @@ const SettingsPage: React.FC = () => {
                             <div className="settings-row">
                                 <div className="settings-info">
                                     <h4 className="settings-card-title">Default Currency</h4>
-                                    <p className="settings-card-desc">Change the display currency for your account balances.</p>
+                                    <p className="settings-card-desc">Change the display currency for your checkbook registers.</p>
                                 </div>
                                 <div className="settings-action">
                                     <IonSelect
@@ -92,7 +92,7 @@ const SettingsPage: React.FC = () => {
                             <div className="settings-row">
                                 <div className="settings-info">
                                     <h4 className="settings-card-title">Reset App Data</h4>
-                                    <p className="settings-card-desc">Wipe all local account balances, custom signatures, and configuration settings completely.</p>
+                                    <p className="settings-card-desc">Wipe all local checkbooks, custom signatures, and configuration settings completely.</p>
                                 </div>
                                 <div className="settings-action">
                                     <IonButton
@@ -113,11 +113,11 @@ const SettingsPage: React.FC = () => {
                         <div className="settings-card" style={{ padding: '16px 20px' }}>
                             <div className="info-row">
                                 <span className="info-label">App Name</span>
-                                <span className="info-value">Account Balance</span>
+                                <span className="info-value">Checkbooks Pro</span>
                             </div>
                             <div className="info-row">
                                 <span className="info-label">Marketing Version</span>
-                                <span className="info-value">24.0</span>
+                                <span className="info-value">2.0</span>
                             </div>
                             <div className="info-row">
                                 <span className="info-label">Build Number</span>

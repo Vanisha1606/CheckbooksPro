@@ -117,6 +117,10 @@ ion-page ion-content {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
   box-sizing: border-box !important;
+  -webkit-locale: "en" !important;
+  locale: "en" !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  font-feature-settings: "lnum" 1, "tnum" 1 !important;
 }
 
 /* Force SocialCalc container to not have extra bottom space */
@@ -388,7 +392,7 @@ ion-toast {
 }
 
 .color-circle.active {
-  border-color: var(--ion-color-primary, #3880ff);
+  border-color: var(--ion-color-primary);
   border-width: 3px;
   box-shadow: 0 0 0 3px rgba(56, 128, 255, 0.3);
 }
@@ -423,12 +427,12 @@ ion-toast {
 /* Segment button styling for better visibility */
 .color-picker-modal ion-segment-button {
   --background: var(--ion-item-background);
-  --background-checked: #3880ff;
+  --background-checked: var(--ion-color-primary);
   --color: var(--ion-text-color);
   --color-checked: #ffffff;
   --border-color: var(--ion-border-color, #d0d7de);
   --border-radius: 8px;
-  --indicator-color: #3880ff;
+  --indicator-color: var(--ion-color-primary);
   min-height: 44px;
   margin: 0 4px;
 }
@@ -438,7 +442,7 @@ ion-toast {
 /* Light mode segment buttons */
 .color-picker-modal ion-segment-button {
   --background: #f4f5f8;
-  --background-checked: #3880ff;
+  --background-checked: var(--ion-color-primary);
   --color: #000000;
   --color-checked: #ffffff;
   --border-color: #d0d7de;

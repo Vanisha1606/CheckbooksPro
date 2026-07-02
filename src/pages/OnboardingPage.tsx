@@ -62,8 +62,8 @@ const OnboardingPage: React.FC = () => {
                                 >
                                     <WelcomeIcon color="var(--ion-color-primary)" size={40} />
                                 </div>
-                                 <h1 className="step-title">Welcome to Account Balance</h1>
-                                <p className="step-subtitle">Keep track of your personal and business transactions, deposits, withdrawals, and account balances.</p>
+                                 <h1 className="step-title">Welcome to Checkbooks Pro</h1>
+                                <p className="step-subtitle">Maintain checkbook registers, track transactions, and plan budgets for personal or business use.</p>
                             </div>
 
                             {/* Step Content */}
@@ -72,11 +72,11 @@ const OnboardingPage: React.FC = () => {
                                     <div className="welcome-features">
                                         <div className="feature-item">
                                             <IonIcon icon={checkmarkCircle} color="success" />
-                                            <span>Track personal and business deposits, withdrawals, and transactions</span>
+                                            <span>Multiple check registers with automatic balance calculations</span>
                                         </div>
                                         <div className="feature-item">
                                             <IonIcon icon={checkmarkCircle} color="success" />
-                                            <span>Reconcile accounts and maintain a running account balance</span>
+                                            <span>Summary, calendar, contacts, and budget planning sheets</span>
                                         </div>
                                         <div className="feature-item">
                                             <IonIcon icon={checkmarkCircle} color="success" />

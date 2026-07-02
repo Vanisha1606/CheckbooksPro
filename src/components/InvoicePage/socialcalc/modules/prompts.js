@@ -1,5 +1,11 @@
 // User prompt and input functions
 import { showFormattingButtons } from "./utils.js";
+import {
+  getCellEditDisplayValue,
+  buildCellSetCommand,
+  isFormulaCell,
+} from "./date-utils.js";
+import { recalculateCheckbookAfterEdit } from "./sheets.js";
 
 const SocialCalc = new Proxy({}, {
   get: (target, prop) => {
@@ -79,7 +85,14 @@ export function enhancedShowPrompt(coord) {
   }
   wval.ecoord = coord;
   if (!coord) coord = editor.ecell.coord;
-  var text = SocialCalc.GetCellContents(editor.context.sheetobj, coord);
+  var sheetobj = editor.context.sheetobj;
+  var cellObj = sheetobj.cells[coord];
+
+  if (isFormulaCell(cellObj)) {
+    return false;
+  }
+
+  var text = getCellEditDisplayValue(sheetobj, coord);
   console.log("in enhanced prompt, coord = " + coord + " text=" + text);
 
   if (
@@ -102,21 +115,11 @@ export function enhancedShowPrompt(coord) {
       console.log("callback val " + val);
 
       // Create command to set cell text/value
-      var cmd = "";
       var cellRef = editor.ecell.coord;
-
-      // Determine if value is number or text
-      var numVal = parseFloat(val);
-      if (!isNaN(numVal) && isFinite(val) && val.toString().trim() === numVal.toString()) {
-        cmd = "set " + cellRef + " value n " + numVal;
-      } else {
-        // Text value - encode if necessary
-        var strVal = val.toString();
-        // Simple encoding for now, assuming SocialCalc.encodeForSave might be available or not needed for basic text
-        // If SocialCalc has an encode function, use it. Otherwise, basic text escaping might be needed.
-        // For now, using 'text t' which handles most things, but we should be careful with newlines etc.
-        cmd = "set " + cellRef + " text t " + strVal;
-      }
+      var sheetobj = editor.context.sheetobj;
+      var cmd = buildCellSetCommand(cellRef, val, sheetobj);
+      if (!cmd) return;
+      cmd += "\nrecalc\nredisplay";
 
       if (editor.context && editor.context.sheetobj) {
         // Use ExecuteWorkBookControlCommand if available to handle undo/redo properly
@@ -132,6 +135,10 @@ export function enhancedShowPrompt(coord) {
           // Fallback to simpler execution if control is not fully available (unlikely)
           editor.EditorScheduleSheetCommands(cmd, true, false);
         }
+        const runBalanceRefresh = () =>
+          recalculateCheckbookAfterEdit(control, cellRef);
+        setTimeout(runBalanceRefresh, 200);
+        setTimeout(runBalanceRefresh, 500);
       }
     };
     // Execute callback synchronously to avoid race conditions with formatting application

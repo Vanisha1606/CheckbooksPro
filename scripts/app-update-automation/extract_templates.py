@@ -4,7 +4,7 @@ import html
 import os
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
-html_path = os.path.join(script_dir, 'templates/account balance/www/templates/tab-home.html')
+html_path = os.path.join(script_dir, 'templates/CheckbooksPro/www/templates/tab-home.html')
 
 if not os.path.exists(html_path):
     print(f"Error: HTML file not found at {html_path}")
@@ -50,9 +50,20 @@ tablet_template = {
     "mainSheet": "sheet1",
     "msc": json_tab,
     "footers": [
-        {"name": "Sample", "index": 1, "isActive": True},
-        {"name": "Account Balance", "index": 2, "isActive": True},
-        {"name": "Help", "index": 3, "isActive": True}
+        {"name": "Introduction", "index": 1, "isActive": True},
+        {"name": "Summary", "index": 2, "isActive": True},
+        {"name": "Register 1", "index": 3, "isActive": True},
+        {"name": "Register 2", "index": 4, "isActive": True},
+        {"name": "Register 3", "index": 5, "isActive": True},
+        {"name": "Register 4", "index": 6, "isActive": True},
+        {"name": "Register 5", "index": 7, "isActive": True},
+        {"name": "Register 6", "index": 8, "isActive": True},
+        {"name": "Register 7", "index": 9, "isActive": True},
+        {"name": "Sample Checkbook", "index": 10, "isActive": True},
+        {"name": "Calendar", "index": 11, "isActive": True},
+        {"name": "Meeting Agenda", "index": 12, "isActive": True},
+        {"name": "Contacts List", "index": 13, "isActive": True},
+        {"name": "Activity Budget", "index": 14, "isActive": True}
     ],
     "appMapping": {}
 }
@@ -61,10 +72,16 @@ mobile_template = {
     "mainSheet": "sheet1",
     "msc": json_mob,
     "footers": [
-        {"name": "ACCOUNT 1", "index": 1, "isActive": True},
-        {"name": "ACCOUNT 2", "index": 2, "isActive": True},
-        {"name": "ACCOUNT 3", "index": 3, "isActive": True},
-        {"name": "ACCOUNT 4", "index": 4, "isActive": True}
+        {"name": "Check 1", "index": 1, "isActive": True},
+        {"name": "Check 2", "index": 2, "isActive": True},
+        {"name": "Check 3", "index": 3, "isActive": True},
+        {"name": "Check 4", "index": 4, "isActive": True},
+        {"name": "Check 5", "index": 5, "isActive": True},
+        {"name": "Check 6", "index": 6, "isActive": True},
+        {"name": "Check 7", "index": 7, "isActive": True},
+        {"name": "Check 8", "index": 8, "isActive": True},
+        {"name": "Contacts", "index": 9, "isActive": True},
+        {"name": "Budget", "index": 10, "isActive": True}
     ],
     "appMapping": {}
 }

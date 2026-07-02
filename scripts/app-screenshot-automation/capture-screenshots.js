@@ -12,42 +12,63 @@ const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
 // Viewports requested by Apple App Store submissions, using CSS logical sizes, scaling factors, and mobile Safari user agents
 const devices = {
-  iphone69: {
-    width: 440,
-    height: 956,
-    scale: 3,
-    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
-    name: 'iPhone-6.9-inch'
-  },
   iphone65: {
     width: 428,
     height: 926,
     scale: 3,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
-    name: 'iPhone-6.5-inch'
+    name: 'iPhone-6.5-inch',
+    storeLabel: 'iphone',
+    storeSize: '1284x2778',
+  },
+  iphone69: {
+    width: 440,
+    height: 956,
+    scale: 3,
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+    name: 'iPhone-6.9-inch',
+    storeLabel: 'iphone-alt',
+    storeSize: '1320x2868',
   },
   iphone61: {
     width: 390,
     height: 844,
     scale: 3,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
-    name: 'iPhone-6.1-inch'
+    name: 'iPhone-6.1-inch',
+    storeLabel: 'iphone-alt',
+    storeSize: '1170x2532',
   },
   ipad13: {
     width: 1032,
     height: 1376,
     scale: 2,
     userAgent: 'Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
-    name: 'iPad-13-inch'
+    name: 'iPad-13-inch',
+    storeLabel: 'ipad',
+    storeSize: '2064x2752',
+  },
+  ipad129: {
+    width: 1024,
+    height: 1366,
+    scale: 2,
+    userAgent: 'Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+    name: 'iPad-12.9-inch',
+    storeLabel: 'ipad-alt',
+    storeSize: '2048x2732',
   },
   ipad11: {
     width: 834,
     height: 1194,
     scale: 2,
     userAgent: 'Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
-    name: 'iPad-11-inch'
+    name: 'iPad-11-inch',
+    storeLabel: 'ipad-alt',
+    storeSize: '1668x2388',
   },
 };
+
+const STORE_DEVICE_KEYS = ['iphone65', 'ipad13'];
 
 // Target running instance of the app (default to local Vite dev server)
 const baseUrl = process.env.APP_URL || config.baseUrl || 'http://localhost:3000';
@@ -57,17 +78,86 @@ function getFileSlug(filename) {
   return filename.replace(/\s+/g, '-');
 }
 
+function slugifyTabName(name) {
+  return name.trim().replace(/[^a-zA-Z0-9-_]/g, '_');
+}
+
+function getTabsToCapture(isTablet) {
+  const configured = isTablet ? config.tabletTabsToCapture : config.mobileTabsToCapture;
+  if (Array.isArray(configured) && configured.length > 0) {
+    return configured;
+  }
+
+  const legacyLimit = isTablet ? config.maxTabsTablet : config.maxTabsMobile;
+  if (legacyLimit) {
+    return { mode: 'firstN', count: legacyLimit };
+  }
+
+  return { mode: 'all' };
+}
+
+function finalizeAppStoreScreenshots(deviceKey, dev, screenshotsDir) {
+  const storeRoot = path.join(__dirname, 'app-store');
+  const storeDir = path.join(storeRoot, dev.storeLabel);
+  if (fs.existsSync(storeDir)) {
+    fs.rmSync(storeDir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(storeDir, { recursive: true });
+
+  const files = fs.readdirSync(screenshotsDir)
+    .filter((name) => name.endsWith('.png'))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  const expectedCount = config.screenshotCount || 10;
+  if (files.length < expectedCount) {
+    throw new Error(
+      `Expected ${expectedCount} screenshots in ${screenshotsDir}, found ${files.length}: ${files.join(', ')}`
+    );
+  }
+
+  const selected = files.slice(0, expectedCount);
+  const manifest = [];
+
+  selected.forEach((fileName, index) => {
+    const numberedName = `${String(index + 1).padStart(2, '0')}.png`;
+    const sourcePath = path.join(screenshotsDir, fileName);
+    const targetPath = path.join(storeDir, numberedName);
+    fs.copyFileSync(sourcePath, targetPath);
+    manifest.push({ index: index + 1, source: fileName, target: numberedName });
+  });
+
+  const readmePath = path.join(storeDir, 'README.txt');
+  const readme = [
+    `${dev.name} App Store screenshots`,
+    `Output size: ${dev.storeSize}px`,
+    `Source device key: ${deviceKey}`,
+    '',
+    'Upload order:',
+    ...manifest.map((entry) => `${entry.index}. ${entry.source} -> ${entry.target}`),
+    '',
+  ].join('\n');
+  fs.writeFileSync(readmePath, readme);
+
+  console.log(`- App Store package ready: ${storeDir} (${expectedCount} screenshots @ ${dev.storeSize})`);
+  return storeDir;
+}
+
 async function run() {
   // Parse CLI arguments
   const args = process.argv.slice(2);
   const headed = args.includes('--headed') || args.includes('-h');
+  const storeMode = args.includes('--store');
 
   // Find if a specific device key was passed
-  const targetDeviceKey = args.find(arg => arg !== '--headed' && arg !== '-h' && devices[arg]);
+  const targetDeviceKey = args.find(arg => !arg.startsWith('-') && devices[arg]);
 
   const devicesToCapture = {};
   if (targetDeviceKey) {
     devicesToCapture[targetDeviceKey] = devices[targetDeviceKey];
+  } else if (storeMode) {
+    for (const key of STORE_DEVICE_KEYS) {
+      devicesToCapture[key] = devices[key];
+    }
   } else {
     Object.assign(devicesToCapture, devices);
   }
@@ -75,8 +165,8 @@ async function run() {
   console.log(`Starting App Store screenshot capture...`);
   console.log(`Target App URL: ${baseUrl}`);
   console.log(`Mode: ${headed ? 'Headed (Visible Browser)' : 'Headless'}`);
-  if (targetDeviceKey) {
-    console.log(`Filtering for single device: ${targetDeviceKey}`);
+  if (storeMode) {
+    console.log('Store mode: capturing iPhone (1284x2778) and iPad 13" (2064x2752) packages');
   }
 
   const nameA = config.saveFileNameA || 'Rent Receipt A';
@@ -182,25 +272,51 @@ async function run() {
       await page.waitForSelector('.footer-type-btn', { state: 'visible', timeout: 15000 });
       await page.waitForTimeout(2000); // Let UI settle
 
-      // Step 4: Capture available template tabs
+      // Step 4: Capture configured template tabs
       console.log(`- Detecting template tabs...`);
       const tabButtons = page.locator('.footer-type-btn');
-      let tabCount = await tabButtons.count();
-      console.log(`- Found ${tabCount} tabs.`);
+      const tabButtonCount = await tabButtons.count();
+      console.log(`- Found ${tabButtonCount} tabs.`);
 
-      const maxTabsLimit = isTablet ? config.maxTabsTablet : config.maxTabsMobile;
-      if (maxTabsLimit && tabCount > maxTabsLimit) {
-        console.log(`- Capping tab capture to first ${maxTabsLimit} tabs as per config.`);
-        tabCount = maxTabsLimit;
-      }
+      const tabsPlan = getTabsToCapture(isTablet);
+      const tabNamesToCapture = Array.isArray(tabsPlan)
+        ? tabsPlan
+        : null;
+      const expectedTabCount = (config.screenshotCount || 10) - 4;
 
-      for (let i = 0; i < tabCount; i++) {
-        const tabButton = tabButtons.nth(i);
-        const tabName = (await tabButton.innerText()).trim().replace(/[^a-zA-Z0-9-_]/g, '_');
-        console.log(`  - Clicking tab ${i + 1}/${tabCount}: "${tabName}"...`);
-        await tabButton.click();
-        await page.waitForTimeout(2000); // Allow spreadsheet recalculation and rendering
-        await page.screenshot({ path: path.join(screenshotsDir, `2_template_tab_${i + 1}_${tabName}.png`) });
+      if (tabNamesToCapture) {
+        if (tabNamesToCapture.length !== expectedTabCount) {
+          throw new Error(
+            `Configured tab count (${tabNamesToCapture.length}) must equal screenshotCount - 4 (${expectedTabCount}).`
+          );
+        }
+
+        for (let i = 0; i < tabNamesToCapture.length; i++) {
+          const tabLabel = tabNamesToCapture[i];
+          const tabButton = tabButtons.filter({ hasText: tabLabel }).first();
+          const tabName = slugifyTabName(tabLabel);
+          console.log(`  - Clicking tab ${i + 1}/${tabNamesToCapture.length}: "${tabLabel}"...`);
+          await tabButton.click();
+          await page.waitForTimeout(2000);
+          await page.screenshot({ path: path.join(screenshotsDir, `2_template_tab_${i + 1}_${tabName}.png`) });
+        }
+      } else {
+        let tabCount = tabButtonCount;
+        if (tabsPlan?.mode === 'firstN') {
+          tabCount = Math.min(tabCount, tabsPlan.count);
+        }
+        if (tabCount !== expectedTabCount) {
+          console.log(`- Warning: capturing ${tabCount} tabs, expected ${expectedTabCount} for ${config.screenshotCount || 10} total screenshots.`);
+        }
+
+        for (let i = 0; i < tabCount; i++) {
+          const tabButton = tabButtons.nth(i);
+          const tabName = slugifyTabName(await tabButton.innerText());
+          console.log(`  - Clicking tab ${i + 1}/${tabCount}: "${tabName}"...`);
+          await tabButton.click();
+          await page.waitForTimeout(2000);
+          await page.screenshot({ path: path.join(screenshotsDir, `2_template_tab_${i + 1}_${tabName}.png`) });
+        }
       }
 
       // Step 5: Save multiple files
@@ -246,7 +362,12 @@ async function run() {
         }
       });
 
-      const targetCellCoord = isTablet ? (config.editCellTablet || 'D5') : (config.editCellMobile || 'D5');
+      const editTabLabel = isTablet ? (config.editTabTablet || 'Register 1') : (config.editTabMobile || 'Check 1');
+      console.log(`- Switching to "${editTabLabel}" for cell edit capture...`);
+      await tabButtons.filter({ hasText: editTabLabel }).first().click();
+      await page.waitForTimeout(2000);
+
+      const targetCellCoord = isTablet ? (config.editCellTablet || 'C11') : (config.editCellMobile || 'C6');
       console.log(`- Finding cell ${targetCellCoord} coordinate...`);
       const cellCoords = await page.evaluate((coord) => {
         const control = window.SocialCalc.GetCurrentWorkBookControl();
@@ -340,6 +461,11 @@ async function run() {
       await page.screenshot({ path: path.join(screenshotsDir, '5_settings_page.png') });
 
       console.log(`- Successfully captured screenshots for device: ${key}.`);
+
+      if (storeMode || targetDeviceKey) {
+        finalizeAppStoreScreenshots(key, dev, screenshotsDir);
+      }
+
       await browser.close();
     } catch (err) {
       console.error(`Error during capture for device ${key}:`, err);

@@ -15,6 +15,13 @@ http://ionicframework.com/docs/theming/ */
 *::before,
 *::after {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+html {
+  -webkit-locale: "en";
+  locale: "en";
 }
 
 body,
@@ -36,7 +43,7 @@ ion-text {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 
-/* Exclude SocialCalc spreadsheet from custom font - preserve template fonts */
+/* Spreadsheet cells: use Inter (Western digits) instead of system font */
 #tableeditor,
 #tableeditor *,
 #tableeditor *::before,
@@ -44,8 +51,14 @@ ion-text {
 #tableeditor td,
 #tableeditor th,
 #tableeditor input,
-#tableeditor textarea {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+#tableeditor textarea,
+#te_griddiv,
+#te_griddiv * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  font-feature-settings: "lnum" 1, "tnum" 1 !important;
+  -webkit-locale: "en" !important;
+  locale: "en" !important;
 }
 
 /** Ionic CSS Variables **/
@@ -54,19 +67,19 @@ ion-text {
   --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   font-family: var(--ion-font-family);
   /** primary **/
-  --ion-color-primary: #4f46e5;
-  --ion-color-primary-rgb: 79, 70, 229;
+  --ion-color-primary: #16a34a;
+  --ion-color-primary-rgb: 22, 163, 74;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #4338ca;
-  --ion-color-primary-tint: #6366f1;
+  --ion-color-primary-shade: #15803d;
+  --ion-color-primary-tint: #22c55e;
 
   /** secondary **/
-  --ion-color-secondary: #f5f3ff;
-  --ion-color-secondary-rgb: 245, 243, 255;
-  --ion-color-secondary-contrast: #4338ca;
-  --ion-color-secondary-contrast-rgb: 67, 56, 202;
-  --ion-color-secondary-shade: #e0e7ff;
+  --ion-color-secondary: #f0fdf4;
+  --ion-color-secondary-rgb: 240, 253, 244;
+  --ion-color-secondary-contrast: #166534;
+  --ion-color-secondary-contrast-rgb: 22, 101, 52;
+  --ion-color-secondary-shade: #dcfce7;
   --ion-color-secondary-tint: #ffffff;
 
   /** tertiary **/

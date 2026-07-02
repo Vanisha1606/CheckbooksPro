@@ -3,16 +3,17 @@
   "price": {
     "USD": 0
   },
-  "name": "Account Balance (Mobile)",
-  "type": "account-balance",
+  "name": "Checkbooks Pro (Mobile)",
+  "type": "checkbooks-pro",
   "device": "mobile",
-  "description": "A multi-account ledger optimized for mobile screens to track and reconcile balances.",
+  "description": "Checkbook registers optimized for mobile screens with credits, debits, contacts, and budget sheets.",
   "id": 100001,
   "image": "",
   "hashtags": [
-    "account",
-    "balance",
+    "checkbook",
+    "register",
     "finance",
+    "budget",
     "mobile"
   ]
 }

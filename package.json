@@ -1,7 +1,7 @@
 {
-  "name": "account-balance",
+  "name": "checkbooks-pro",
   "private": true,
-  "version": "24.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,8 @@
     "test:coverage": "vitest --coverage",
     "lint": "eslint",
     "ionic:build": "npm run build",
-    "ionic:serve": "npm run dev"
+    "ionic:serve": "npm run dev",
+    "postinstall": "bash scripts/setup-email-composer-ios.sh"
   },
   "dependencies": {
     "@bcyesil/capacitor-plugin-printer": "^0.0.5",
@@ -65,5 +66,5 @@
     "vite": "^7.3.1",
     "vitest": "^4.0.18"
   },
-  "description": "Account Balance - Keep track of your personal and business transactions, deposits, withdrawals, and account balances."
+  "description": "Checkbooks Pro - Maintain checkbook registers, track credits and debits, plan budgets, and manage personal or business finances."
 }

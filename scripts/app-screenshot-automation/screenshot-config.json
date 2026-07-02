@@ -1,14 +1,31 @@
 {
   "baseUrl": "http://localhost:3000",
-  "saveFileNameA": "Cash Receipt A",
-  "saveFileNameB": "Cash Receipt B",
+  "saveFileNameA": "Checkbook Register A",
+  "saveFileNameB": "Checkbook Register B",
   "onboardingButtonText": "Get Started",
-  "savedFilesPageTitle": "My Saved Receipts",
+  "savedFilesPageTitle": "My Saved Checkbooks",
   "settingsPageTitle": "App Settings",
   "saveFileDialogTitle": "Save File",
-  "editCellMobile": "B3",
-  "editCellTablet": "B3",
-  "editValue": "$25.00",
-  "maxTabsMobile": 2,
-  "maxTabsTablet": 2
+  "editCellMobile": "C6",
+  "editCellTablet": "C11",
+  "editTabMobile": "Check 1",
+  "editTabTablet": "Register 1",
+  "editValue": "Grocery run",
+  "screenshotCount": 10,
+  "mobileTabsToCapture": [
+    "Check 1",
+    "Check 2",
+    "Check 3",
+    "Check 4",
+    "Check 5",
+    "Budget"
+  ],
+  "tabletTabsToCapture": [
+    "Introduction",
+    "Summary",
+    "Register 1",
+    "Register 2",
+    "Sample Checkbook",
+    "Calendar"
+  ]
 }

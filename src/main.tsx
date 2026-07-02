@@ -7,6 +7,10 @@ import { initializeEdgeToEdgeStatusBar } from './hooks/useStatusBar';
 // Initialize app
 async function initApp() {
   try {
+    // Force Western (0-9) numerals even when device language is Hindi/regional
+    document.documentElement.lang = "en-US";
+    document.documentElement.setAttribute("xml:lang", "en-US");
+
     // Configure edge-to-edge status bar on startup
     await initializeEdgeToEdgeStatusBar();
 

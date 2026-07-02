@@ -1224,6 +1224,13 @@
     ) {
         var f, cell, dcmd;
         var sheetobj = editor.context.sheetobj;
+        if (
+            (status === "cmdstart" || status === "cmdend") &&
+            recalcdata &&
+            recalcdata.sheetobj
+        ) {
+            sheetobj = recalcdata.sheetobj;
+        }
         var cr;
 
         var signalstatus = function (s) {
@@ -1273,6 +1280,7 @@
                 }
 
                 if (
+                    sheetobj.attribs &&
                     sheetobj.attribs.needsrecalc &&
                     (sheetobj.attribs.recalc != "off" || sheetobj.recalconce) &&
                     editor.recalcFunction
@@ -1280,7 +1288,11 @@
                     editor.FitToEditTable();
                     sheetobj.renderneeded = false; // recalc will force a render
                     if (sheetobj.recalconce) delete sheetobj.recalconce; // only do once
-                    editor.recalcFunction(editor);
+                    if (sheetobj.RecalcSheet) {
+                        sheetobj.RecalcSheet();
+                    } else {
+                        editor.recalcFunction(editor);
+                    }
                 } else {
                     if (sheetobj.renderneeded) {
                         editor.FitToEditTable();

@@ -217,7 +217,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ isOpen, onClose }) => {
       }
 
       await addInvoiceData(formData);
-      showToastMessage("Account Balance data saved successfully!", "success");
+      showToastMessage("Checkbooks Pro data saved successfully!", "success");
 
       // Close modal after a short delay
       setTimeout(() => {

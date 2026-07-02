@@ -3,16 +3,17 @@
   "price": {
     "USD": 0
   },
-  "name": "Account Balance (Tablet)",
-  "type": "account-balance",
+  "name": "Checkbooks Pro (Tablet)",
+  "type": "checkbooks-pro",
   "device": "tablet",
-  "description": "A comprehensive account balance tracker optimized for tablet and desktop layouts with multiple sheets.",
+  "description": "Comprehensive checkbook register templates with summary, registers, calendar, and budget planning for tablet layouts.",
   "id": 100002,
   "image": "",
   "hashtags": [
-    "account",
-    "balance",
+    "checkbook",
+    "register",
     "finance",
+    "budget",
     "tablet"
   ]
 }

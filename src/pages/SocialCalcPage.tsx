@@ -172,7 +172,7 @@ const SocialCalcPage: React.FC = () => {
       const sc = (window as any).SocialCalc;
       if (sc && sc.Constants) {
         try {
-          const symbol = (0).toLocaleString(undefined, {
+          const symbol = (0).toLocaleString("en-US", {
             style: 'currency',
             currency: currency,
             minimumFractionDigits: 0,

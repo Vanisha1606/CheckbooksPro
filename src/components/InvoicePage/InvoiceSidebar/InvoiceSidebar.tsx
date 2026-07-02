@@ -105,7 +105,7 @@ const InvoiceSidebar: React.FC<InvoiceSidebarProps> = ({
     // Format price with currency
     const formatPrice = (price: number) => {
         try {
-            return new Intl.NumberFormat(undefined, {
+            return new Intl.NumberFormat("en-US", {
                 style: 'currency',
                 currency: currency || 'USD',
             }).format(price);
